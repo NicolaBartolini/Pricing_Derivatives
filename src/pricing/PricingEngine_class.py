@@ -10,6 +10,7 @@ from .MonteCarloEngine import MonteCarloEngine, PathDependentMonteCarloEngine
 from .FourierDampingEngine import FourierDampingEngine 
 from .LongstaffSchwartzEngine import LongstaffSchwartzEngine 
 from .CosPricingEngine import CosPricingEngine
+from .SincPricingEngine import SincPricingEngine
 
 class PricingEngine(ABC):
     
@@ -65,6 +66,21 @@ class CosPricer(PricingEngine):
         price = CosPricingEngine(option, process, X0, r, self.N, day, self.L)
         
         return price 
+    
+
+class SincPricer(PricingEngine):
+    
+    def __init__(self, N=256, L=10):
+        
+        self.N = N 
+        self.L = L 
+    
+    def evaluate_option(self, option, process, X0, r, day):
+        
+        price = SincPricingEngine(option, process, X0, r, self.N, day, self.L)
+        
+        return price 
+
 
 class LongstaffSchwartzPricer(PricingEngine):
     
