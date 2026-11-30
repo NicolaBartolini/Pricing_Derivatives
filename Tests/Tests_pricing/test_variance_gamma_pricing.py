@@ -19,7 +19,7 @@ from datetime import datetime, timedelta
 from process.process_class import VarianceGamma
 from instruments.options.EuropeanOption_class import EuroCall, EuroPut, EuroCallDigital, EuroPutDigital, EuroCallAssetOrNothing, EuroPutAssetOrNothing
 from instruments.options.EuropeanOption_class import EuroCallAssetOrNothing
-from pricing.PricingEngine_class import CosPricer, MonteCarloPricer, FourierDampingPricer, MonteCarloPricer
+from pricing.PricingEngine_class import CosPricer, MonteCarloPricer, FourierDampingPricer, MonteCarloPricer, SincPricer
 # from process.BlackScholesFormulas import *
 from instruments.options.AsianOption_class import AsianCall , AsianPut
 
@@ -49,6 +49,7 @@ class TestVarianceGammaPricing:
         
         D['cos_pricer'] = cos_pricer
         D['mc_pricer'] = mc_pricer
+        D['sinc_pricer'] = SincPricer(256, D['L'])
         # D['damping_pricer'] = damping_pricer
         
         return D 
@@ -102,6 +103,63 @@ class TestVarianceGammaPricing:
         print()
         
         np.testing.assert_allclose(mc_price, cos_price, rtol=1e-2, atol=1e-2)
+    
+    ################# SINC
+    
+    STRIKES = [.8, 1, 1.2]
+    @pytest.mark.parametrize("K", STRIKES)
+    def test_vg_sinc_vs_cos_eurocall(self,inputs, K):
+
+        
+        maturity = inputs['today'] + timedelta(days=365)
+
+        contract = EuroCall(K, maturity)
+
+        model = inputs['model']
+        X0 = [inputs['S0']]
+        
+        # cos_price = CosPricingEngine(option=option, process=process, X0=[S0,v0], r=r, N=256, L=10, day=today)
+        cos_price = inputs['cos_pricer'].evaluate_option(contract, model, X0=X0, r=inputs["r"], day=inputs['today'] )
+
+        # mc_price = MonteCarloEngine(option=option, process=process, X0=[S0,v0], r=r, n_steps=252, n=16, day=today)
+        sinc_price = inputs['sinc_pricer'].evaluate_option(contract, model, X0=X0, r=inputs["r"], day=inputs['today'] )
+
+
+        print(f"COS  price : {cos_price}")
+        print(f"SINC  price : {sinc_price}")
+        print()
+        
+        np.testing.assert_allclose(sinc_price, cos_price, rtol=1e-2, atol=1e-2)
+        
+    STRIKES = [.8, 1, 1.2]
+    @pytest.mark.parametrize("K", STRIKES)
+    def test_vg_sinc_vs_cos_europut(self,inputs, K):
+
+        
+        maturity = inputs['today'] + timedelta(days=365)
+
+        contract = EuroPut(K, maturity)
+
+        model = inputs['model']
+        X0 = [inputs['S0']]
+        
+        # cos_price = CosPricingEngine(option=option, process=process, X0=[S0,v0], r=r, N=256, L=10, day=today)
+        cos_price = inputs['cos_pricer'].evaluate_option(contract, model, X0=X0, r=inputs["r"], day=inputs['today'] )
+
+        # mc_price = MonteCarloEngine(option=option, process=process, X0=[S0,v0], r=r, n_steps=252, n=16, day=today)
+        sinc_price = inputs['sinc_pricer'].evaluate_option(contract, model, X0=X0, r=inputs["r"], day=inputs['today'] )
+
+
+        print(f"COS price : {cos_price}")
+        print(f"SINC  price : {sinc_price}")
+        print()
+        
+        np.testing.assert_allclose(sinc_price, cos_price, rtol=1e-2, atol=1e-2)
+    
+    
+    
+    
+    ###################
     
     STRIKES = [.8, 1, 1.2]
     @pytest.mark.parametrize("K", STRIKES)

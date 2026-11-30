@@ -20,7 +20,7 @@ from scipy.stats import norm
 from process.process_class import GBM
 from instruments.options.EuropeanOption_class import EuroCall, EuroPut, EuroCallDigital, EuroPutDigital
 from instruments.options.EuropeanOption_class import EuroCallAssetOrNothing
-from pricing.PricingEngine_class import CosPricer, MonteCarloPricer, FourierDampingPricer, MonteCarloPricer
+from pricing.PricingEngine_class import CosPricer, MonteCarloPricer, FourierDampingPricer, MonteCarloPricer, SincPricer
 from process.BlackScholesFormulas import *
 from instruments.options.AsianOption_class import AsianCall , AsianPut
 # from MonteCarloEngine import PathDependentMonteCarloEngine
@@ -38,11 +38,13 @@ class TestGBMPricing:
               "N": 256, "L": 10, 'nPath' : 15, 'nSteps' : 252, 'alpha' : 1.5}
         
         cos_pricer = CosPricer(D['N'], D['L'])
+        sinc_pricer = SincPricer(256, D['L'])
         mc_pricer = MonteCarloPricer(D['nSteps'], D['nPath'])
         # damping_pricer = FourierDampingPricer(D['alpha'])
         
         D['cos_pricer'] = cos_pricer
-        D['mc_pricer'] = mc_pricer
+        D['mc_pricer'] = mc_pricer 
+        D['sinc_pricer'] = sinc_pricer
         # D['damping_pricer'] = damping_pricer
         
         return D
@@ -81,6 +83,48 @@ class TestGBMPricing:
         bs_price = EuroPut_BS(p["S0"], p["K"], T, p["r"], sigma)
 
         np.testing.assert_allclose(cos_price, bs_price, rtol=1e-2, atol=1e-2)
+    
+    ################### SINC 
+    
+    
+    
+    @pytest.mark.parametrize("sigma", [0.20, 0.40])
+    @pytest.mark.parametrize("T", [.25, 0.50, 1.00])
+    def test_sinc_matches_black_scholes_eurocall(self, market_params, sigma, T):
+        """Test that the COS call price matches the Black-Scholes analytical formula."""
+        p = market_params
+        
+        maturity = p["today"] + timedelta(days=int(365 * T))
+
+        contract = EuroCall(p["K"], maturity)
+        model = GBM(p["r"], sigma)
+        
+        sinc_price = p['sinc_pricer'].evaluate_option(contract, model, X0=[p["S0"]], r=p["r"], day=p['today'] )
+        
+        bs_call = EuroCall_BS(p["S0"], p["K"], T, p["r"], sigma)
+
+        np.testing.assert_allclose(sinc_price, bs_call, rtol=1e-2, atol=1e-2)
+    
+    @pytest.mark.parametrize("sigma", [0.20, 0.40])
+    @pytest.mark.parametrize("T", [.25, 0.50, 1.00])
+    def test_sinc_matches_black_scholes_europut(self, market_params, sigma, T):
+        """Test that the COS put price matches the Black-Scholes analytical formula."""
+
+        p = market_params
+        
+        maturity = p["today"] + timedelta(days=int(365 * T))
+
+        contract = EuroPut(p["K"], maturity)
+        model = GBM(p["r"], sigma)
+        
+        sinc_price = p['sinc_pricer'].evaluate_option(contract, model, X0=[p["S0"]], r=p["r"], day=p['today'] )
+        
+        bs_price = EuroPut_BS(p["S0"], p["K"], T, p["r"], sigma)
+
+        np.testing.assert_allclose(sinc_price, bs_price, rtol=1e-2, atol=1e-2)
+    
+    
+    ####################
     
     @pytest.mark.parametrize("sigma", [0.20, 0.40])
     @pytest.mark.parametrize("T", [.25, 0.50, 1.00])
