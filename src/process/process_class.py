@@ -83,7 +83,7 @@ class GBM(process):
         
         return St 
     
-    def characteristic_fun(self, u, X0, T):
+    def characteristic_fun(self, u, X0, T, t=0):
         
         S0 = X0[0]
         
@@ -142,7 +142,7 @@ class Black76(process):
         
         return St 
     
-    def characteristic_fun(self, u, X0, T):
+    def characteristic_fun(self, u, X0, T, t=0):
         
         S0 = X0[0]
         
@@ -215,7 +215,7 @@ class Sabr(process):
             
         return Ft, nut 
     
-    def characteristic_fun(self, u, X0, T):
+    def characteristic_fun(self, u, X0, T=0):
         
         pass
     
