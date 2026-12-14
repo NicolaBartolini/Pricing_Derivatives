@@ -1,17 +1,55 @@
-[build-system]
-requires = ["setuptools>=68"]
-build-backend = "setuptools.build_meta"
+# [build-system]
+# requires = ["setuptools>=68"]
+# build-backend = "setuptools.build_meta"
+
+# [project]
+# name = "pricing-derivatives"
+# version = "0.1.0"
+# description = "Pricing derivatives using numerical methods"
+# requires-python = ">=3.11"
+# dependencies = ["numpy", "scipy",]
+
+# [tool.setuptools.packages.find]
+# where = ["src"]
+
+# [tool.pytest.ini_options]
+# testpaths = ["Tests"]
+# pythonpath = ["src"]
+
 
 [project]
 name = "pricing-derivatives"
 version = "0.1.0"
 description = "Pricing derivatives using numerical methods"
 requires-python = ">=3.11"
-dependencies = ["numpy", "scipy",]
 
-[tool.setuptools.packages.find]
-where = ["src"]
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas (>=3.1.2,<4.0.0)",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ipykernel",
+]
+
+[tool.poetry]
+packages = [
+    { include = "calibration", from = "src" },
+    { include = "instruments", from = "src" },
+    { include = "market", from = "src" },
+    { include = "numerical_methods", from = "src" },
+    { include = "pricing", from = "src" },
+    { include = "process", from = "src" },
+]
 
 [tool.pytest.ini_options]
 testpaths = ["Tests"]
 pythonpath = ["src"]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
