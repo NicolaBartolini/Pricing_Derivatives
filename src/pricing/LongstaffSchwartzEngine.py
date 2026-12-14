@@ -68,7 +68,7 @@ def LongstaffSchwartzEngine(process:process, option:AmericanOption, X0 : np.arra
     sim = process.simulate( X0, T, n_days, N)
     
     if isinstance(sim, tuple):
-        S = sim[0]      # Heston: (S, V)
+        S = sim[0]      # Heston: (S, V) 
     else:
         S = sim         # GBM: S
     

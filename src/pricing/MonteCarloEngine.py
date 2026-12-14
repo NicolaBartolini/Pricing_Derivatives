@@ -28,7 +28,7 @@ def MonteCarloEngine(option, process, X0, r, n_steps, n=10, day=None):
     return price 
 
 def PathDependentMonteCarloEngine(option, process, X0, r, n_steps, n=10, day=None):
-    # engine for path dependent option
+    # engine for path dependent option (asian and barrier options)
     
     if day==None:
         day = datetime.now()

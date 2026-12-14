@@ -32,9 +32,14 @@ def CosPricingEngine(option, process : process, X0 : Sequence[float], r : float,
     # print(c4)
     # print()
         
-    a = c1 - L*np.sqrt(c2 + np.sqrt(c4))
-    b = c1 + L*np.sqrt(c2 + np.sqrt(c4))
+    # a = c1 - L*np.sqrt(c2 + np.sqrt(c4))
+    # b = c1 + L*np.sqrt(c2 + np.sqrt(c4))
+
+    x = np.log(S0 / option.strike)
+    half_width = L * np.sqrt(c2 + np.sqrt(abs(c4)))
     
+    a = c1 - half_width               
+    b = c1 + half_width
     
     bma = b-a
     k  = np.arange(N+1)
