@@ -16,7 +16,7 @@ import pytest
 
 from datetime import datetime, timedelta
 
-from process.process_class import Merton
+from process.merton import Merton
 from instruments.options.EuropeanOption_class import EuroCall, EuroPut, EuroCallDigital, EuroPutDigital, EuroCallAssetOrNothing, EuroPutAssetOrNothing
 from instruments.options.EuropeanOption_class import EuroCallAssetOrNothing
 from pricing.PricingEngine_class import CosPricer, MonteCarloPricer, FourierDampingPricer, MonteCarloPricer, SincPricer

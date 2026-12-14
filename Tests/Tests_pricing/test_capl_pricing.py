@@ -11,7 +11,7 @@ import pytest
 from datetime import datetime, timedelta
 from scipy.stats import norm
 
-from process.process_class import Black76 
+from process.black76 import Black76 
 
 from instruments.options.EuropeanOption_class import Capl, Floorl, Cap, Floor
 from pricing.PricingEngine_class import MonteCarloPricer

@@ -5,7 +5,7 @@ Created on Wed Aug  5 08:06:58 2026
 @author: Nicola
 """
 
-from abc import ABC, abstractmethod, abstractproperty
+from abc import ABC, abstractmethod
 from datetime import datetime 
 from instruments.conventions.DayCountConvetion_class import *
 import numpy as np 
@@ -42,7 +42,7 @@ class EuropeanOption(ABC):
     def set_market_premium(self, P : float) -> None:
         pass 
     
-    @abstractproperty 
+    @abstractmethod 
     def get_premium(self) -> float :
         pass 
     

@@ -17,7 +17,7 @@ import pytest
 from datetime import datetime, timedelta
 from scipy.stats import norm
 
-from process.process_class import Bates
+from process.bates import Bates
 from instruments.options.EuropeanOption_class import EuroCall, EuroPut, EuroCallDigital, EuroPutDigital, EuroCallAssetOrNothing, EuroPutAssetOrNothing
 # from options.EuropeanOption_class import EuroCallAssetOrNothing
 from pricing.PricingEngine_class import CosPricer, MonteCarloPricer, FourierDampingPricer, SincPricer

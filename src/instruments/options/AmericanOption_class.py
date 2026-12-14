@@ -9,39 +9,7 @@ import numpy as np
 from datetime import datetime, timedelta 
 from abc import ABC, abstractmethod 
 from instruments.conventions.DayCountConvetion_class import *
-
-###### Utils 
-
-def business_days_between(start_date: datetime, end_date: datetime) -> int:
-    """
-    Returns the number of working days (Monday-Friday)
-    between two dates, inclusive.
-
-    Parameters
-    ----------
-    start_date : datetime
-    end_date   : datetime
-
-    Returns
-    -------
-    int
-        Number of business days.
-    """
-
-    if start_date > end_date:
-        start_date, end_date = end_date, start_date
-
-    current = start_date.date()
-    end = end_date.date()
-
-    business_days = 0
-
-    while current <= end:
-        if current.weekday() < 5:      # Monday=0, ..., Friday=4
-            business_days += 1
-        current += timedelta(days=1)
-
-    return business_days
+from instruments.options.utils import business_days_between
 
 
 
@@ -70,20 +38,7 @@ class AmericanOption(ABC):
 
 
 class AmericanCall(AmericanOption): 
-    
-    # def __init__(self, strike : float, maturity_date : datetime) : 
-        
-    #     self.strike = strike 
-    #     self.maturity_date = maturity_date 
-        
-    # def get_tenor(self, date):
-        
-    #     diff = self.maturity_date - date
-        
-    #     tenor = diff.days/365 
-        
-    #     return tenor  
-    
+  
     def __init__(self, strike : float, maturity_date : datetime, convetion : DayCountConvention = None):
         
         self.strike = strike 
@@ -122,19 +77,6 @@ class AmericanCall(AmericanOption):
     
     
 class AmericanPut(AmericanOption): 
-    
-    # def __init__(self, strike : float, maturity_date : datetime) : 
-        
-    #     self.strike = strike 
-    #     self.maturity_date = maturity_date 
-        
-    # def get_tenor(self, date):
-        
-    #     diff = self.maturity_date - date
-        
-    #     tenor = diff.days/365 
-        
-    #     return tenor  
     
     def __init__(self, strike : float, maturity_date : datetime, convetion : DayCountConvention = None):
         
